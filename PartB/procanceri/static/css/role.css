@@ -1,0 +1,94 @@
+
+#search_bar{
+  padding-right: 100px;
+
+}
+hr {
+  margin-left: 50px;
+  margin-right: 50px;
+  border: none;
+  border-top: 1px solid black;
+}
+.bg-start{
+  background-color:rgb(219, 220, 218);
+}
+
+
+
+
+
+#table-container {
+    margin: 20px auto;
+  }
+  
+  table,
+  td,
+  th {
+    border: 1px solid black;
+    width: 100%;
+    max-width: 1000px;
+  }
+  .table {
+    border-spacing: 5px;
+  }
+  
+  th {
+    background-color: #f2f2f2;
+  }
+  
+  tr:hover {
+    background-color: #f5f5f5;
+  }
+  
+  td:first-child {
+    width: 25%;
+    background-color: #D9D9D9;
+  }
+  
+  
+
+  table {
+    border-collapse: collapse;
+    width: 100%;
+    max-width: 800px;
+    margin-left: auto;
+    margin-right: auto;}
+
+th, td {
+    border: 1px solid #dddddd;
+    text-align: left;
+    padding: 8px;
+    width: 150px; /* Set the fixed width for each td */
+}
+#info_menu{
+  background-color: #dddddd;
+  border-radius: 5%;
+  width: 100%;
+  text-align: center;
+  height: 100px;
+  padding-top: auto
+  ;
+  margin-left: auto;
+
+  margin-right: auto;
+}
+
+/* CSS */
+.button-85 {
+  color: rgb(255, 255, 255);
+  background: #111;
+  cursor: pointer;
+  position: relative;
+  z-index: 0;
+  border-radius: 10px;
+  user-select: none;
+  border: 1px white;
+  -webkit-user-select: none;
+  touch-action: manipulation;
+}
+
+#footer{
+  position:absolute;
+  width:100%;
+  bottom:0px;
+}

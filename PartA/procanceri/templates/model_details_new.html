@@ -1,0 +1,947 @@
+{% load static %}
+{% load filter_tags %}
+<!doctype html>
+<html lang="en">
+  <!-- Head -->
+  <head>
+    <!-- Required meta tags -->
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <!-- Bootstrap CSS -->
+    <link href="{% static 'css/bootstrap.min.css' %}" rel="stylesheet"
+      type="text/css">
+    <link
+      href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-icons/1.5.0/font/bootstrap-icons.min.css"
+      rel="stylesheet">
+    <link rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+
+    <link href="{% static 'css/style.css' %}" rel="stylesheet" type="text/css">
+
+    <title>Procancer-I</title>
+    <link rel='icon' href="{% static 'images/favicon.png' %}"
+      type='image/x-icon' sizes="16x16" style="    margin-right: 500px;" />
+  </head>
+  <!-- Body -->
+  <body>
+    <!-- Navbar -->
+    <nav class="navbar  bg-start">
+      <div class="container-fluid">
+        <form class="d-flex">
+          <button class="navbar-toggler" type="button"
+            data-bs-toggle="offcanvas" data-bs-target="#sidebar"
+            aria-controls="sidebar">
+            <span class="navbar-toggler-icon"></span>
+          </button>
+          <img src="{% static 'images/ai-pass.svg' %}"  class="rounded"
+            style="display: inline-block; padding-left:20px ; width:50%;" alt="...">
+
+        </form>
+        <form class="d-flex search_bar">
+          <input class="form-control me-2" type="search"
+            placeholder="Search for models" aria-label="Search">
+          <button class="btn btn-secondary" type="submit">Search</button>
+        </form>
+      </div>
+    </nav>
+    <!-- Side Navbar - Offcanvas -->
+    <div class="offcanvas offcanvas-start" tabindex="-1" id="sidebar"
+      aria-labelledby="sidebar-label">
+      <div class="offcanvas-header">
+        <h5 class="offcanvas-title" id="sidebar-label">Quick Links</h5>
+        <button type="button" class="btn-close text-reset"
+          data-bs-dismiss="offcanvas" aria-label="Close"></button>
+      </div>
+      <div class="offcanvas-body">
+        <!-- Contents of the sidebar go here -->
+        <ul class="list-unstyled">
+          <li class="mb-2">
+            <a href="#" id="models"
+              class="d-flex align-items-center link-dark text-decoration-none">
+              <i class="bi bi-box me-3"></i>
+              <span class="fs-5 fw-semibold">All Models</span>
+            </a>
+          </li>
+          <li class="mb-2">
+            <a href="#" id="publishers"
+              class="d-flex align-items-center link-dark text-decoration-none">
+              <i class="bi bi-person me-3"></i>
+              <span class="fs-5 fw-semibold">All Publishers</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+    <!-- Main -->
+
+    <a id="scroll-to-top" href="#" title="Scroll to Top">&uarr;</a>
+
+    <div class="container-fluid">
+      <div class="row">
+        <div class="col-sm-2">
+          <div class="title_info"><h4 class="display-10" style="text-align: center; padding-top: 20%;">{{task_name}}</h4>  
+            
+          </div>
+
+          <div class="share_info">
+
+              <div class="row">
+                <div class="col-5" > 
+                  <div class="border_of_qr">
+                  <div id="qrcode"></div>
+                </div>
+                </div>
+              <div class="col-7"> 
+                  <a href="{{download_model}}" > <button  class="btn-block"> Download    
+                    <i class="bi bi-cloud-arrow-down" ></i></button> </a>
+                
+                    <button onclick="downloadJson()">Download JSON</button>
+
+                  <button  class="btn-block">
+                    Share Model<i class="fa fa-share-alt" style="font-size: 100%;">
+
+                    </i>
+                  </button>
+                  
+                </div>
+              </div>
+
+
+           
+          </div>
+        </div>
+        
+
+        <hr class="d-md-none">
+
+        <div class="col-9">
+          
+          <h5 class="display-5" style="text-align: center;font-weight: bold;">{{ model_name }}</strong></h5>
+          <div class="jumbotron bg-light mt-2 text-black">
+            <div class="row">
+              <div class="col">
+              <b>Version</b></br>{{model_version}}
+              </div>
+              <div class="col">
+                <b>Publisher</b></br>{{model_publisher}}
+              </div>
+              <div class="col">
+                <b>License</b></br>{{model_license}}
+              </div>
+              <div class="col">
+                <b>Release Date</b></br>{{model_release_date}}
+              </div>
+            </div>
+          
+          </div>
+
+          <div class="jumbotron  mt-2 ">
+            <p><b>Description</b></p>
+            <p class="lead"> {{ model_descr }} </p>
+            <p ><b>Notice</b></p>
+            <p class="lead"> {{ model_risk_assesment }} </p>
+          </div>
+
+          <div class="jumbotron  mt-2 ">
+            <p><b>Ethical Concerns</b></p>
+            <p class="lead">{{ model_ethical_con }}</p>
+          </div>
+
+          <div class="j" id="input-dataset-section">
+            <h2 class="display-7" style="font-weight: bold;">Input Dataset</h2>
+
+            <p><b>Name</b></p>
+            <p class="lead"> {{ dataset_title }} </p>
+
+            <p><b>Description</b></p>
+            <p class="lead" style="overflow: visible; white-space: normal;"> {{ dataset_description }} </p>
+            
+            <p><b>Intended Purpose</b></p>
+            <p class="lead" style="overflow: visible;"> {{ dataset_intendedPurpose }}</p>
+
+            <div class="col-md-12">
+
+              <div class="jumbotron bg-light text-black ">
+
+                <div class="row">
+
+                  <div class="col">
+                 <b>Images</b></br>{{dataset_seriesTypes}}
+                  </div>
+
+                  <div class="col">
+                   <b>Manufacturers</b></br>{{dataset_deviceManufacturer}}
+                  </div>
+
+                  <div class="col">
+                    <b>Modalities</b></br>{{dataset_modality}}
+                   </div>
+
+                  <div class="col">
+                    <b>Number of Images</b></br>{{dataset_images}}
+                  </div>
+
+                  <div class="col">
+                    <b>Number of Subjects</b></br>{{dataset_subjects}}
+                  </div>
+
+                  <div class="col">
+                   <b>Number of Studies</b></br>{{dataset_studies}}
+                  </div>
+
+                  <div class="col">
+                    <b>Number of Series</b></br>{{dataset_series}} 
+                  </div>
+
+                </div>
+
+              </div>
+
+              <table id="input_dataset" class="table">
+
+                  <th scope="row">Identifier</th>
+                  <td>{{dataset_identifier}}</td>
+                </tr>
+
+                <tr>
+                  <th scope="row">Publisher</th>
+                  <td>{{dataset_publisher}}</td>
+                </tr>
+
+                <tr>
+                  <th scope="row">Contact Point</th>
+                  <td>{{dataset_contactPoint}}</td>
+                </tr>
+
+                <tr>
+                  <th scope="row">Anonymized</th>
+                  <td>{{dataset_anonymized}}</td>
+                </tr>
+
+                <tr>
+                  <th scope="row">Segmentation Masks Available</th>
+                  <td>{{dataset_annotated}}</td>
+                </tr>
+
+                <tr>
+                  <th scope="row">Version</th>
+                  <td>{{dataset_hasVersion}}</td>
+                </tr>
+    
+                <tr>
+                  <th scope="row">Modified Date</th>
+                  <td>{{dataset_modified}}</td>
+                </tr>
+                
+                <tr>
+                  <th scope="row">Language</th>
+                  <td>{{dataset_language}}</td>
+                </tr>    
+
+              <tr>
+                <th scope="row">Metadata Issued</th>
+                <td>{{dataset_metadataIssued}}</td>
+              </tr>
+
+              <tr>
+                <th scope="row">Dataset: ecrfs & series ID</th>
+                <td>{{dataset_ecrfs_series}}</td>
+              </tr>
+
+              <tr>
+                <th scope="row">Dataset: Segmentations ID</th>
+                <td>{{dataset_segments}}</td>
+              </tr>
+
+              <tr>
+                <th scope="row">Dataset: Motion Corrections ID</th>
+                <td>{{dataset_motcor}}</td>
+              </tr>
+
+              <tr>
+                <th scope="row">Dataset: Co-Registrations ID</th>
+                <td>{{dataset_coregs}}</td>
+              </tr>
+
+              <tr>
+                <th scope="row">Patient Age Range</th>
+                <td>{{dataset_ageLow}} - {{dataset_ageHigh}}</td>
+              </tr>
+
+              <tr>
+                <th scope="row">License</th>
+                <td>{{dataset_license}}</td>
+              </tr>
+
+              <tr>
+                <th scope="row">Rights</th>
+                <td>{{dataset_rights}}</td>
+              </tr>
+
+              </tbody>
+              </table> 
+              <h2 class="display-7" style="font-weight: bold;">Dataset</h2>
+              <table id="input_dataset" class="table">
+                
+                  <th scope="row">Identifier</th>
+                  <td>{{dataset_md5}}</td>
+                </tr>
+
+                <tr>
+                  <th scope="row">Path</th>
+                  <td>{{dataset_path}}</td>
+                </tr>
+
+                <tr>
+                  <th scope="row">Author</th>
+                  <td>{{dataset_Author}}</td>
+                </tr>
+
+                <tr>
+                  <th scope="row">Number of Files</th>
+                  <td>{{dataset_nfiles}}</td>
+                </tr>
+
+                <tr>
+                  <th scope="row">File Types</th>
+                  <td>{{dataset_type}}</td>
+                </tr>
+
+                <tr>
+                  <th scope="row">Size</th>
+                  <td>{{dataset_size}} MB</td>
+                </tr>
+
+                <tr>
+                  <th scope="row">Number of Patients</th>
+                  <td>{{dataset_number_of_cases}}</td>
+                </tr>
+
+                <tr>
+                  <th scope="row">Creation Date</th>
+                  <td>{{dataset_created_tr}}</td>
+                </tr>
+
+                <tr>
+                  <th scope="row">Modified Date</th>
+                  <td>{{dataset_modified_tr}}</td>
+                </tr>
+
+
+                <tr>
+                  <th scope="row">Endpoint URL</th>
+                  <td>{{dataset_endpointurl}}</td>
+                </tr>
+
+                <tr>
+                  <th scope="row">S3 Storage</th>
+                  <td>{{dataset_url}}</td>
+                </tr>
+
+              </tbody>
+              </table>
+
+            </div>
+
+          </div>
+
+          <div class="jumbotron  mt-2 " id="model-details-section">
+            <h2 class="display-7" style="font-weight: bold;">Model Details</h2>
+
+            <!-- <p class="lead">{{ model_descr }}</p> -->
+            <table id="model_detail" class="table">
+              <tbody>
+                <tr>
+                  <th scope="row">Model UUID</th>
+                  <td>{{model_uuid}}</td>
+                </tr>
+                <tr>
+                  <th scope="row">Author</th>
+                  <td>{{model_author}}</td>
+                </tr>
+                <tr>
+                  <th scope="row">Source Run ID</th>
+                  <td>{{model_source_run_id}}</td>
+                </tr>
+                <tr>
+                  <th scope="row">Git Repo</th>
+                  <td>{{model_git_repo}}</td>
+                </tr>
+                <tr>
+                  <th scope="row">Implementation</th>
+                  <td>{{model_implementation}}</td>
+                </tr>
+                <tr>
+                  <th scope="row">Algorithm</th>
+                  <td>{{model_algorithm}}</td>
+                </tr>
+                <tr>
+                  <th scope="row">Learning Method</th>
+                  <td>{{model_learning_method}}</td>
+                </tr>
+                <tr>
+                  <th scope="row">Learning Problem</th>
+                  <td>{{model_learning_problem}}</td>
+                </tr>
+                <tr>
+                  <th scope="row">Metrics</th>
+                  <td>{{model_metric}}</td>
+                </tr>
+                <tr>
+                  <th scope="row">Metric Score</th>
+                  <td>{{model_metric_score}} </td>
+                </tr>
+                <tr>
+                  <th scope="row">Batch Size</th>
+                  <td>{{model_batch_size}}</td>
+                </tr>
+                <tr>
+                  <th scope="row">Input Channels</th>
+                  <td>{{model_input_ch}}</td>
+                </tr>
+                <tr>
+                  <th scope="row">Number Labels</th>
+                  <td>{{model_number_labels}}</td>
+                </tr>
+                <tr>
+                  <th scope="row">Filters</th>
+                  <td>{{model_filters}}</td>
+                </tr>
+                <tr>
+                  <th scope="row">Epochs</th>
+                  <td>{{model_epoch}}</td>
+                </tr>
+                <tr>
+                  <th scope="row">Activation Function</th>
+                  <td>{{model_activation}}</td>
+                </tr>
+                <tr>
+                  <th scope="row">Layer Activation Function</th>
+                  <td>{{model_layer_activation}}</td>
+                </tr>
+                <tr>
+                  <th scope="row">Optimiser</th>
+                  <td>{{model_optimiser}}</td>
+                </tr>
+                <tr>
+                  <th scope="row">Loss Function</th>
+                  <td>{{model_loss}}</td>
+                </tr>
+
+                <tr>
+                  <th scope="row">Hardware</th>
+                  <td>{{model_device}}</td>
+                </tr>
+                <tr>
+                  <th scope="row">Model Storage</th>
+                  <td>{{model_storage}}</td>
+                </tr>
+                <tr>
+                  <th scope="row">Model Framework </th>
+                  <td>{{model_framework}}</td>
+                </tr>
+
+              </tbody>
+            </table>
+          </div>
+          
+
+          <div id="results">
+            <div id="model-pipeline">
+              <h2 class="display-7" style="font-weight: bold;">Pipeline</h2>
+
+              <div class="row">
+                <div class="pipeline_1">
+                  <div class="buttons_active">
+                  <ul class="nav nav-tabs  flex-sm-column"
+                    role="tablist">
+                    {% with dataset_pipeline|split:";" as stage %}
+                    {% for p in stage %}
+                    <li class="mt-0">
+                      {% if forloop.first %}
+                      <svg xmlns="http://www.w3.org/2000/svg" width="100"
+                        height="100">
+                        <circle cx="20" cy="50" r="15" fill="#D9D9D9"
+                          fill="#D9D9D9" stroke="#161F28" stroke-width="1" />
+                        <circle cx="20" cy="50" r="5" fill="#2EA3F2"
+                          stroke="#161F28" stroke-width="1" />
+                        <line x1="20" y1="65" x2="20" y2="100" stroke="black"
+                          stroke-width="5" />
+                      </svg>
+                      <button
+                        class="btn  rounded-pill active "
+                        id="{{p}}-tab" data-bs-toggle="tab"
+                        data-bs-target="#{{p}}" type="button"
+                        " role="tab" style="background-color:#2EA3F2; color:white;"
+                        aria-controls="{{p}}" aria-selected="true">{{p}}</button>
+                      {% else %}
+                      <svg xmlns="http://www.w3.org/2000/svg" width="100"
+                        height="100">
+                        <circle cx="20" cy="50" r="15" fill="#D9D9D9"
+                          fill="#D9D9D9" stroke="#161F28" stroke-width="1" />
+                        <circle cx="20" cy="50" r="5" fill="#2EA3F2"
+                          stroke="#161F28" stroke-width="1" />
+                        <line x1="20" y1="35" x2="20" y2="0 " stroke="black"
+                          stroke-width="5" />
+                        <line x1="20" y1="65" x2="20" y2="100" stroke="black"
+                          stroke-width="5" />
+                      </svg>
+                      <button class="btn rounded-pill  "
+                        id="{{p}}-tab" data-bs-toggle="tab"
+                        data-bs-target="#{{p}}" type="button" role="tab"
+                        " aria-controls="{{p}}"
+                        style="background-color: #D9D9D9; color: #00004b;"
+                        aria-selected="false">{{p}}</button>
+                      {% endif %}
+                    </li>
+                    {% endfor %}
+                    {% endwith %}
+                  </ul>
+                  </div>
+                </div>
+                  <div class="pipeline_2">
+                    
+                    <div class="table_pipeline">
+                      <div class="tab-content" id="myTabContent">
+                        {% with dataset_pipeline|split:";" as stage %}
+                        {% for p in stage %}
+                        {% if forloop.first %}
+                        <div class="tab-pane active" id="{{p}}" role="tabpanel"
+                          aria-labelledby="{{p}}-tab">
+                          <p class="lead" >
+                        Details on the selected pipeline step</p>
+                     
+                        <table id="{{ p }}"
+                            class="custom_spacing">
+                          
+                            <tbody>
+                              {% for key, value in dictionaries.items %}
+                              {% if p in key %}
+                              <tr>
+
+                                <th scope="row">Task</th>
+                                <td>{{ value.task }}</td>
+                              </tr>
+                              <tr>
+                                <th scope="row">Stage Run ID</th>
+                                <td>{{ value.ID }}</td>
+                              </tr>
+                              <tr>
+                                <th scope="row">Input Dataset ID</th>
+                                <td>{{ value.Input_Dataset_ID }}</td>
+                              </tr>
+                              <tr>
+                                <th scope="row">Input Dataset Path</th>
+                                <td>{{ value.Input_Dataset_Path }}</td>
+                              </tr>
+                              <tr>
+                                <th scope="row">Source Code ID</th>
+                                <td>{{ value.Source_Code_ID }}</td>
+                              </tr>
+                              <tr>
+                                <th scope="row">Source Code Path</th>
+                                <td>{{ value.Source_Code_Path }}</td>
+                              </tr>
+                              <tr>
+                                <th scope="row">Output Dataset ID</th>
+                                <td>{{ value.Output_Dataset_ID }}</td>
+                              </tr>
+                              <tr>
+                                <th scope="row">Output Dataset Path</th>
+                                <td>{{ value.Output_Dataset_Path }}</td>
+                              </tr>
+                              <tr>
+                                <th scope="row">Framework</th>
+                                <td>{{ value.framework }}</td>
+                              </tr>
+
+                              <th scope="row">Parameters</th>
+                              <td>
+                                <table class="Parameters_table">
+                                  {% for key, val in value.params.items %}
+                                  <tr>
+                                    <th scope="row">{{ key }}: </th>
+                                    <td>{{ val }}</td>
+                                  </tr>
+                                  {% endfor %}
+                                </table>
+                              </td>
+                              {% endif %}
+                              {% endfor %}
+
+                            </tbody>
+                          </table>
+                        </div>
+                        {% else %}
+                        <div class="tab-pane fade" id="{{p}}" role="tabpanel"
+                          aria-labelledby="{{p}}-tab">
+
+                          <table id="{{ p }} "
+                            class="custom_spacing"
+                            style="width:100; border-spacing:10px;">
+                            <p class="lead">
+                              Details on the selected pipeline step</p>
+
+                            <tbody>
+                              {% for key, value in dictionaries.items %}
+                              {% if p in key %}
+                              <tr>
+                                <th scope="row">Task</th>
+                                <td>{{ value.task }}</td>
+                              </tr>
+                              <tr>
+                                <th scope="row">Stage Run ID</th>
+                                <td>{{ value.ID }}</td>
+                              </tr>
+                              <tr>
+                                <th scope="row">Input Dataset ID</th>
+                                <td>{{ value.Input_Dataset_ID }}</td>
+                              </tr>
+                              <tr>
+                                <th scope="row">Input Dataset Path</th>
+                                <td>{{ value.Input_Dataset_Path }}</td>
+                              </tr>
+                              <tr>
+                                <th scope="row">Source Code ID</th>
+                                <td>{{ value.Source_Code_ID }}</td>
+                              </tr>
+                              <tr>
+                                <th scope="row">Source Code Path</th>
+                                <td>{{ value.Source_Code_Path }}</td>
+                              </tr>
+                              <tr>
+                                <th scope="row">Output Dataset ID</th>
+                                <td>{{ value.Output_Dataset_ID }}</td>
+                              </tr>
+                              <tr>
+                                <th scope="row">Output Dataset Path</th>
+                                <td>{{ value.Output_Dataset_Path }}</td>
+                              </tr>
+                              <tr>
+                                <th scope="row">Framework</th>
+                                <td>{{ value.framework }}</td>
+                              </tr>
+
+                              <th scope="row">Parameters</th>
+                              <td>
+                                <table class="Parameters_table">
+                                  {% for key, val in value.params.items %}
+                                  <tr>
+                                    <th scope="row">{{ key }}: </th>
+                                    <td>{{ val }}</td>
+                                  </tr>
+                                  {% endfor %}
+                                </table>
+                              </td>
+                              {% endif %}
+                              {% endfor %}
+
+                            </tbody>
+                          </table>
+                        </div>
+                        {% endif %}
+                        {% endfor %}
+                        {% endwith %}
+                      </div>
+                    </div>
+                  </div>
+
+                </div>
+
+              </div>
+
+            </div>
+
+          </div>
+
+        </div>
+
+        <!-- Footer -->
+        <footer class=" text-light py-2"
+          style="margin-top: 140px;  left: 0; bottom: 60px; width: 100%; z-index: 1; background-color: #00004b;">
+          <div class="container-fluid">
+            <div class="row">
+              <div class="col-md-12 " >
+                <div class="text-center">
+                  <img src="{% static 'images/eu_flag_300x200.png' %}"
+                    class="rounded"
+                    style="display: inline-block; vertical-align: middle;"
+                    alt="...">
+                  <span
+                    style="display: inline-block; white-space: pre-line;  vertical-align: middle; text-align: left;">ProCAncer-I
+                    has received funding from the European Union’s Horizon 2020
+                    research and
+                    innovation programme under grant agreement
+                    No 952159 http://ec.europa.eu/digital-single-market/ehealth</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </footer>
+
+        <footer class="bg-dark text-light py-2"
+          style=" left: 0; bottom: 0; width: 100%; z-index: 2;">
+          <div class="container">
+            <p class="text-center mb-0">© ProstateNET & ProCAncer-I All rights
+              reserved</p>
+
+            <a href="https://www.forth.gr/_gfx/pdf/ConditionofUseITE_EN.pdf"
+              target="_blank" rel="noopener"><p class="text-center mb-0">Conditions
+                of Use</a>
+              |
+              <a href="https://www.forth.gr/_gfx/pdf/PrivacyPolicy_EN.pdf"
+                target="_blank" rel="noopener">Privacy Policy</p> </a>
+          </div>
+        </footer>
+        <!-- JavaScript -->
+
+        <script src="{% static 'js/bootstrap.bundle.min.js' %}"
+          crossorigin="anonymous"></script>
+        <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+        <script src="{% static 'js/custom.js' %}" crossorigin="anonymous"></script>
+        <script src="https://cdn.rawgit.com/davidshimjs/qrcodejs/gh-pages/qrcode.min.js"></script>
+
+
+        <script>
+
+          function isValidURL(string) {
+              var res = string.match(/((http(s)?)|(git@[\w\.]+))(:(\/\/)?)([\w\.@\:/\-~]+)(\.git)?(\/)?/);
+              return (res !== null)
+          };
+
+          function generateQRCode(url,authorName) {
+              var qrCodeDiv = document.getElementById("qrcode");
+              if (isValidURL(url)) {
+
+                var qrcode = new QRCode(qrCodeDiv, {
+                    text: url,
+                    width: 70,
+                    height: 70,
+                    
+                        
+                });
+
+              }else {
+                  qrCodeDiv.style.width = "70px";
+                  qrCodeDiv.style.height = "70px";
+                  qrCodeDiv.style.backgroundColor = "white";
+                  qrCodeDiv.style.display = "flex";
+                  qrCodeDiv.style.justifyContent = "center";
+                  qrCodeDiv.style.alignItems = "center";
+                  qrCodeDiv.style.fontFamily = "Arial";
+                  qrCodeDiv.style.fontSize = "12px";
+                  qrCodeDiv.style.fontWeight = "bold";
+                  qrCodeDiv.innerHTML = authorName;
+              }
+          }
+      
+          generateQRCode("{{model_git_repo}}","{{model_author}}")
+          
+        </script>
+
+        <script>
+          document.addEventListener('DOMContentLoaded', function() {
+            var buttons = document.querySelectorAll('.buttons_active .btn');
+          // alert(buttons.length);
+            buttons.forEach(function(button) {
+              button.addEventListener('click', function() {
+                buttons.forEach(function(btn) {
+                  btn.classList.remove('active');
+                  btn.style.backgroundColor= '#D9D9D9' ;
+                  btn.style.color = 'black';
+
+
+
+//alert(btn.className);
+              });
+              this.classList.add('active');
+             // alert(this.className);
+             this.style.backgroundColor = '#2EA3F2';
+            this.style.color = 'white';
+            });
+          });
+        });
+      </script>
+      <script>
+        function processFrameworks(obj){
+        
+          var jsonObject = {};
+       
+
+          for (const key in obj) {
+            if (typeof obj[key] === 'object') {
+              obj[key] = processFrameworks(obj[key]);
+            } else if (key === 'framework') {
+                const jsonString = obj[key];
+                const fixed = jsonString.split(",");
+                fixed.forEach((element) => {
+                  var datas = element.split(":");
+                  const key =  datas[0].trim();
+                  const value = datas[1].trim();
+                  jsonObject[key] = value;
+                  var jsonString = JSON.stringify(jsonObject, null, 2);
+              });
+              obj.framework=jsonObject;
+
+            
+        }
+
+      }
+      return obj;
+    }
+      
+      
+        function downloadJson() {
+
+          jsonData = {
+            "model_details":{
+              "task_name":"{{task_name}}",
+
+                "model_uuid": "{{model_uuid}}",
+                "model_author": "{{model_author}}",
+                "model_source_run_id": "{{model_source_run_id}}",
+                "model_git_repo": "{{model_git_repo}}",
+                "model_implementation": "{{model_implementation}}",
+                "model_algorithm": "{{model_algorithm}}",
+                "model_learning_method": "{{model_learning_method}}",
+                "model_learning_problem": "{{model_learning_problem}}",
+                "model_metric": "{{model_metric}}",
+                "model_metric_score": "{{model_metric_score}}",
+                "model_batch_size": "{{model_batch_size}}",
+                "model_input_ch": "{{model_input_ch}}",
+                "model_number_labels": "{{model_number_labels}}",  
+                "model_filters": "{{model_filters}}",
+                "model_epoch": "{{model_epoch}}",
+                "model_activation": "{{model_activation}}",
+                "model_layer_activation": "{{model_layer_activation}}",
+                "model_optimiser": "{{model_optimiser}}",
+                "model_loss": "{{model_loss}}",
+                "model_device": "{{model_device}}",
+
+                "model_storage": "{{model_storage}}",
+                "model_framework": "{{model_framework}}",
+                "download_model": "{{download_model}}",
+         
+                "model_name": "{{model_name}}",
+              
+                "model_version": "{{model_version}}",
+                "model_publisher": "{{model_publisher}}",
+              
+                "model_descr": "{{model_descr}}",
+                "model_license": "{{model_license}}",
+                "model_release_date": "{{model_release_date}}",
+                "model_risk_assessment": "{{model_risk_assessment}}",
+                "model_ethical_con": "{{model_ethical_con}}",
+            
+             
+              
+                "download_model_link": "{{download_model}}",
+
+
+
+
+
+
+
+
+
+           
+            },"training_dataset":{  
+                 'dataset_md5': "{{dataset_md5}}",
+                 'dataset_path': "{{dataset_path}}",
+                 'dataset_Author': "{{dataset_Author}}",
+                 'dataset_nfiles': "{{dataset_nfiles}}",
+                     
+            'dataset_type': "{{dataset_type}}",
+            'dataset_size': "{{dataset_size}} MB",
+            'dataset_number_of_cases': "{{dataset_number_of_cases}}",
+         
+            'dataset_created_tr': "{{dataset_created_tr}}",
+            'dataset_modified_tr': "{{dataset_modified_tr}}",
+            'dataset_endpointurl': "{{dataset_endpointurl}}",
+            'dataset_url': "{{dataset_url}}",
+            },"input_dataset":{
+                  
+         
+        
+        
+            'dataset_coregs': "{{dataset_coregs}}",
+            'dataset_ecrfs_series': "{{dataset_ecrfs_series}}",
+            'dataset_motcor': "{{dataset_motcor}}",
+            'dataset_segments': "{{dataset_segments}}",
+            'dataset_ageHigh': "{{dataset_ageHigh}}",
+            'dataset_ageLow': "{{dataset_ageLow}}",
+            'dataset_annotated': "{{dataset_annotated}}",
+            'dataset_anonymized': "{{dataset_anonymized}}",
+            'dataset_contactPoint': "{{dataset_contactPoint}}",
+            'dataset_description': "{{dataset_description}}",
+            'dataset_deviceManufacturer': "{{dataset_deviceManufacturer}}",
+            'dataset_distribution': "{{dataset_distribution}}",
+            'dataset_hasVersion': "{{dataset_hasVersion}}",
+            'dataset_identifier': "{{dataset_identifier}}",
+            'dataset_images': "{{dataset_images}}",
+            'dataset_intendedPurpose': "{{dataset_intendedPurpose}}",
+            'dataset_language': "{{dataset_language}}",
+            'dataset_license': "{{dataset_license}}",
+            'dataset_metadataIssued': "{{dataset_metadataIssued}}",
+            'dataset_modality': "{{dataset_modality}}",
+            'dataset_modified': "{{dataset_modified}}",
+            'dataset_publisher': "{{dataset_publisher}}",
+            'dataset_rights': "{{dataset_rights}}",
+            'dataset_series': "{{dataset_series}}",
+            'dataset_seriesTypes': "{{dataset_seriesTypes}}",
+            'dataset_studies': "{{dataset_studies}}",
+            'dataset_subjects': "{{dataset_subjects}}",
+            'dataset_title': "{{dataset_title}}",
+          
+            'dataset_creation': "{{dataset_creation}}",
+            'dataset_pipeline': "{{dataset_pipeline}}" 
+            }
+          
+            
+          }
+
+          var received_data  =  "{\"preprocessing_pipeline\": {{ dictionaries|safe }}"+"}";
+          console.log(received_data);
+          newTemp = received_data.replace(/'/g, '"');
+          var fixed = newTemp.replace(/\\/g, '\\\\');
+
+          
+          received_data=JSON.parse(fixed);
+          for (var key in received_data.preprocessing_pipeline) {
+            if (received_data.preprocessing_pipeline.hasOwnProperty(key)) {
+              var newKey = key.replace('_run_id', '');
+              received_data.preprocessing_pipeline[newKey] = received_data.preprocessing_pipeline[key];
+              if(key==="params"){
+                delete received_data.preprocessing_pipeline[key];
+              }
+              if (key !== newKey) {
+                delete received_data.preprocessing_pipeline[key];
+              }
+            }
+          }
+     
+          received_data=processFrameworks(received_data);
+          var sum = Object.assign({}, jsonData, received_data);
+          var jsonString = JSON.stringify(sum, null, 4); 
+
+          var blob = new Blob([jsonString], { type: "application/json" });
+      
+          var a = document.createElement("a");
+      
+          a.download = "file.json";
+      
+          a.href = window.URL.createObjectURL(blob);
+      
+          document.body.appendChild(a);
+      
+          a.click();
+      
+          document.body.removeChild(a);
+                        
+        }
+    </script>
+
+      </body>
+    </html>
